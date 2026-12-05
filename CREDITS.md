@@ -2,7 +2,11 @@
 
 ## Portrety postaci
 
-Odświeżone portrety 19 bohaterów (10.10.2026) wymodelowano i wyrenderowano w Blenderze
+Obecne portrety (5.12.2026) to stylizowane portrety 2D malowane skryptem `Tools/Portraits2D/paint_portraits.py`
+według opisów postaci z `Tools/Blender/portrait_catalogue.py`, bez zewnętrznych grafik. Zastąpiły rendery z Blendera,
+których pliki zaginęły (patrz `Documentation/ASSET_RESTORE_2026-12.md`).
+
+Wcześniejsze portrety 19 bohaterów (10.10.2026) wymodelowano i wyrenderowano w Blenderze
 skryptami `Tools/Blender/portraits.py`, `portrait_model.py`, `portrait_hair.py`,
 `portrait_eyes.py` i `portraits_render.py`.
 Geometria, materiały oraz studio są tworzone lokalnie, bez zewnętrznych modeli i tekstur.
