@@ -11,6 +11,10 @@ on:
       - '**.md'
       - 'Tools/**'
       - 'Logs/**'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'Logs/**'
   workflow_dispatch:
 
 concurrency:
@@ -23,8 +27,38 @@ permissions:
   contents: read
 
 jobs:
+  license:
+    # Fails in seconds with an exact list of the missing secrets instead of a cryptic GameCI error after
+    # pulling a multi-GB editor image. Secrets are only checked for presence, never printed.
+    name: Unity license secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check that a Unity activation method is configured
+        env:
+          HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' }}
+          HAS_EMAIL: ${{ secrets.UNITY_EMAIL != '' }}
+          HAS_PASSWORD: ${{ secrets.UNITY_PASSWORD != '' }}
+          HAS_SERIAL: ${{ secrets.UNITY_SERIAL != '' }}
+        run: |
+          echo "UNITY_LICENSE=$HAS_LICENSE UNITY_EMAIL=$HAS_EMAIL UNITY_PASSWORD=$HAS_PASSWORD UNITY_SERIAL=$HAS_SERIAL"
+          if [ "$HAS_LICENSE" = true ] || { [ "$HAS_EMAIL" = true ] && [ "$HAS_PASSWORD" = true ]; }; then
+            echo "Unity activation configured." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "### Brak licencji Unity w sekretach repozytorium"
+            echo "Dodaj w Settings > Secrets and variables > Actions jeden z zestawów:"
+            echo "- Unity Personal: UNITY_EMAIL + UNITY_PASSWORD (+ UNITY_LICENSE: zawartość pliku .ulf z aktywacji)"
+            echo "- Unity Pro/Plus: UNITY_EMAIL + UNITY_PASSWORD + UNITY_SERIAL"
+            echo "Instrukcja: https://game.ci/docs/github/activation"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::No Unity license secrets (need UNITY_LICENSE, or UNITY_EMAIL + UNITY_PASSWORD [+ UNITY_SERIAL]). See the job summary."
+          exit 1
+
   editmode:
     name: EditMode tests
+    needs: license
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -45,6 +79,7 @@ jobs:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           testMode: editmode
           artifactsPath: test-results-editmode
@@ -61,6 +96,7 @@ jobs:
     # Reports only: software rendering on a GPU-less runner is not proven yet. Once it is stable, add
     # `playmode` to the `needs` of the `android` job.
     name: PlayMode tests
+    needs: license
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -82,6 +118,7 @@ jobs:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           testMode: playmode
           artifactsPath: test-results-playmode
@@ -127,6 +164,7 @@ jobs:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           targetPlatform: Android
           buildMethod: Zmywak.EditorTools.AndroidBuildScript.BuildAndroid
