@@ -100,3 +100,11 @@ desktop.ini
 *.key
 
 # END UNITY GITHUB UPLOAD RULES
+
+# Keep local signing material outside version control.
+*.keystore
+*.jks
+*.mobileprovision
+*.p8
+*.ulf
+.env.local
