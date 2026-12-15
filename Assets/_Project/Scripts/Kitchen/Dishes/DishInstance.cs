@@ -98,6 +98,13 @@ namespace Zmywak.Kitchen.Dishes
         public bool NeedsInspection => Stage == WashStage.AwaitingScrub && !AnyDirtLeft(hidden: false) && AnyDirtLeft(hidden: true);
 
         /// <summary>
+        /// Whether the tool of the last <see cref="ScrubStroke"/> suited the dirt it met - asked before the stroke took any
+        /// off. This is what the shift scores the stroke by, not <see cref="ToolSuits"/> after it (a stroke that finishes a
+        /// layer leaves nothing the tool suits).
+        /// </summary>
+        public bool LastStrokeToolSuited { get; private set; }
+
+        /// <summary>
         /// Whether a tool works on the dirt being washed now - what still shows, or the streaks once only they are left. The
         /// shift scores scrubbing with it as careful work, scrubbing with anything else as the wrong tool (it still works, slowly).
         /// </summary>
@@ -217,8 +224,13 @@ namespace Zmywak.Kitchen.Dishes
         {
             if (Stage != WashStage.AwaitingScrub || tool == null)
             {
+                LastStrokeToolSuited = false;
                 return false;
             }
+
+            // Judged on the dirt the stroke met, before it moves any: the stroke that takes the last of a layer off was
+            // made with the right tool, though nothing it suits is left after it (TASK-005 / CODE-003).
+            LastStrokeToolSuited = ToolSuits(tool);
 
             // Streaks form as the glass dries: while there is still visible dirt on it, there is nothing to
             // rub off yet - otherwise scrubbing the grease would wipe them away before anyone checked.

@@ -37,7 +37,10 @@ namespace Zmywak.Tests
             session.Start();
             session.Advance();
 
-            Assert.AreEqual("_______ to the _______.", shown[0], "Unknown words are blanked while first said");
+            // Unknown words are blurred while first said (WordBlurFormatter: the word in a blurred font, its letters scrambled).
+            StringAssert.Contains(" to the ", shown[0], "Known words stay readable");
+            StringAssert.DoesNotContain("Welcome", shown[0], "Unknown words are blurred while first said");
+            StringAssert.DoesNotContain("kitchen", shown[0], "Unknown words are blurred while first said");
             Assert.AreEqual("The kitchen.", shown[1], "...and readable once taught");
         }
 

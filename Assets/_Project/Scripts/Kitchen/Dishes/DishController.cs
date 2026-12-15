@@ -140,6 +140,10 @@ namespace Zmywak.Kitchen.Dishes
         /// <summary>Whether a tool works on the dirt being washed now (<see cref="DishInstance.ToolSuits"/>).</summary>
         public bool ToolSuits(ToolDefinition tool) => _instance.ToolSuits(tool);
 
+        /// <summary>Whether the tool of the stroke just made suited the dirt it met (<see cref="DishInstance.LastStrokeToolSuited"/>):
+        /// what the shift's wash accuracy and the scrub haptics go by.</summary>
+        public bool LastStrokeToolSuited => _instance.LastStrokeToolSuited;
+
         /// <summary>
         /// The tool to pick for the dirt in front of Kuba now: of those given, the first that works on it and takes it right
         /// off (the scraper and the spray leave a film) - or, if none does, the first that works on it at all. Null if none.

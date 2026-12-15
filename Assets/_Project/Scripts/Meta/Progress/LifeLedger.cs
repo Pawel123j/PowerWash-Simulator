@@ -203,7 +203,9 @@ namespace Zmywak.Meta.Progress
             Wallet += result.Wage;
             RecordWork(result);
             LastShiftBrokeDown = result.Breakdowns > 0;
-            BreakdownTutorialDone |= LastShiftBrokeDown;
+            // The lesson is the repair, not the breakdown (TASK-008): walking out on a broken machine leaves the scripted
+            // breakdown for the next shift. Saves from before this keep their flag - a set one cannot tell which it was.
+            BreakdownTutorialDone |= result.Repairs > 0;
             Stats.ChangeEnergy(-ShiftEnergyCost(result));
             // The night after: deeper the more tired, better after a quiet evening and on a real mattress, worse homesick or
             // in a hostel dorm.

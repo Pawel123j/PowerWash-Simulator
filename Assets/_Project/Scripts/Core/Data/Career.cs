@@ -31,12 +31,13 @@ namespace Zmywak.Core.Data
             shifts++;
             dishesWashed += shift.DishesCleaned;
             fullRacks += shift.FullRackLoads;
-            if (shift.DishesBroken == 0 && shift.PlannedSeconds > 0f && shift.ElapsedSeconds >= shift.PlannedSeconds - 0.5f)
+            if (shift.DishesBroken == 0 && shift.WorkedWholeShift)
             {
                 cleanShifts++;
             }
 
-            if (shift.Special == SpecialShift.Inspection && shift.InspectionPassed)
+            // Only a whole inspection counts, whatever the result says (TASK-006: walking out of one is no pass).
+            if (shift.Special == SpecialShift.Inspection && shift.InspectionPassed && shift.WorkedWholeShift)
             {
                 inspectionsPassed++;
             }

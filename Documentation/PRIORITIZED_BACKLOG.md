@@ -72,6 +72,8 @@ W każdym zadaniu implementacyjnym: zachować zastany stan roboczy, ustalić baz
 
 ## TASK-005 — Klasyfikować poprawność gestu przed myciem
 
+**Aktualizacja 15.12.2026: wdrożone w kodzie (`DishInstance.LastStrokeToolSuited` liczone przed zmianą maski; używa go ShiftController i haptyka KitchenFx). Regresja: `RoadmapPhase0Tests` (dt 1/30 i 1/60, złe narzędzie, ruch poza etapem szorowania) – zielona w Tools/LogicTests; pełny Unity EditMode/PlayMode niewykonany (brak licencji Unity w środowisku).** Szczegóły i ograniczenia: [ROADMAP_PROGRESS_2026-12.md](ROADMAP_PROGRESS_2026-12.md). Poniżej zachowano pierwotny kontrakt zadania.
+
 - **Kategoria:** Gameplay / punktacja
 - **Priorytet:** Medium
 - **Aktualny problem:** CODE-003: usunięcie ostatniej warstwy zmienia odpowiedź ToolSuits przed naliczeniem accuracy.
@@ -85,6 +87,8 @@ W każdym zadaniu implementacyjnym: zachować zastany stan roboczy, ustalić baz
 - **Sugerowana faza realizacji:** FAZA 0.
 
 ## TASK-006 — Ujednolicić zaliczenie inspekcji
+
+**Aktualizacja 15.12.2026: wdrożone z domyślną rekomendacją: zaliczenie = pełny czas zmiany i brak stłuczek/zawalenia (`SpecialShifts.InspectionPassed`). Ta sama reguła dla wyniku, premii Declana, ekranu wyniku („kontrola przerwana”) i kariery; `CareerRecord.Record` dodatkowo sprawdza pełny czas. Macierz early/full × clean/broken/collapse i round-trip zapisu w `RoadmapPhase0Tests`. Decyzja designerska do potwierdzenia przez właściciela.** Szczegóły i ograniczenia: [ROADMAP_PROGRESS_2026-12.md](ROADMAP_PROGRESS_2026-12.md). Poniżej zachowano pierwotny kontrakt zadania.
 
 - **Kategoria:** Gameplay / kariera
 - **Priorytet:** Medium
@@ -100,6 +104,8 @@ W każdym zadaniu implementacyjnym: zachować zastany stan roboczy, ustalić baz
 
 ## TASK-007 — Dokończenie i ponowienie pierwszej lekcji
 
+**Aktualizacja 15.12.2026: częściowo. Wyjście ze zmiany w trakcie prowadzonego talerza zapisuje `first_dish_interrupted`, a lekcja wraca na kolejnej zmianie aż do ukończenia (`TutorialProgress.FirstDishDue`). Stare zapisy bez znacznika działają jak dotąd. Brakuje: jawnego przycisku pominięcia i komunikatu o konsekwencjach w menu pauzy (wymaga zmian sceny w Unity) oraz testu PlayMode na scenie.** Szczegóły i ograniczenia: [ROADMAP_PROGRESS_2026-12.md](ROADMAP_PROGRESS_2026-12.md). Poniżej zachowano pierwotny kontrakt zadania.
+
 - **Kategoria:** Tutorial / UX
 - **Priorytet:** High
 - **Aktualny problem:** CODE-005: wyjście w dniu 1 przesuwa dzień i trwale omija guided lesson.
@@ -113,6 +119,8 @@ W każdym zadaniu implementacyjnym: zachować zastany stan roboczy, ustalić baz
 - **Sugerowana faza realizacji:** FAZA 1.
 
 ## TASK-008 — Oznaczać ukończenie pierwszej naprawy
+
+**Aktualizacja 15.12.2026: wdrożone: `DishwasherController.Repairs` → `ShiftResult.Repairs`; `LifeLedger` kończy naukę dopiero po naprawie, więc wyjście przy zepsutej maszynie zostawia scenariuszową awarię na następną zmianę. Migracja: zapisany `breakdownTutorialDone = true` zostaje (nie da się odróżnić, czy była naprawa). Testy w `RoadmapPhase0Tests`; scenowy test trzech rodzajów awarii pozostaje do PlayMode.** Szczegóły i ograniczenia: [ROADMAP_PROGRESS_2026-12.md](ROADMAP_PROGRESS_2026-12.md). Poniżej zachowano pierwotny kontrakt zadania.
 
 - **Kategoria:** Tutorial / stan
 - **Priorytet:** Medium

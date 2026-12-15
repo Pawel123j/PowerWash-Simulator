@@ -327,7 +327,8 @@ namespace Zmywak.Kitchen.Shifts
 
             // The day the shift is on: what the kitchen has by then, and whether it opens on the guided first plate.
             Day = schedule.HasValue && IsScheduled ? schedule.Value.DayNumber : MechanicUnlocks.Everything;
-            TutorialActive = IsScheduled && Day == MechanicUnlocks.DayOf(Mechanic.GuidedFirstDish) && !TutorialProgress.Has(TutorialProgress.FirstDish);
+            // The guided plate: on the first day, and again on the next shift if it was walked out of (TASK-007).
+            TutorialActive = IsScheduled && TutorialProgress.FirstDishDueNow(Day, MechanicUnlocks.DayOf(Mechanic.GuidedFirstDish));
             TutorialHold = TutorialActive;
             ActiveToolSelector selector = ActiveToolSelector.Instance;
             selector?.SetUnlocked(tool => tool != null && MechanicUnlocks.IsToolUnlocked(tool.Id, Day));
@@ -728,7 +729,8 @@ namespace Zmywak.Kitchen.Shifts
                 return;
             }
 
-            if (dish.ToolSuits(tool))
+            // The stroke is judged on the dirt it met, not on what is left after it (TASK-005).
+            if (dish.LastStrokeToolSuited)
             {
                 _rightToolSeconds += Time.deltaTime;
             }
@@ -759,6 +761,12 @@ namespace Zmywak.Kitchen.Shifts
         {
             _shiftEnded = true;
             StopAllCoroutines();
+
+            // Clocked out with the guided plate still being taught: it is not done, and comes back next shift (TASK-007).
+            if (TutorialActive && TutorialHold)
+            {
+                TutorialProgress.Mark(TutorialProgress.FirstDishInterrupted);
+            }
 
             // Closing time: the last load goes through before the lights go off - what is racked and what is still in
             // the machine comes out clean and counts. A machine broken down keeps its load for the morning.
@@ -809,15 +817,21 @@ namespace Zmywak.Kitchen.Shifts
             result.RackDropsMissed = _rackDropsMissed;
             result.PileCollapses = _pileCollapses;
             result.Breakdowns = dishwasher != null ? dishwasher.Breakdowns : 0;
+            result.Repairs = dishwasher != null ? dishwasher.Repairs : 0;
             result.EnergyCost = shiftDefinition.EnergyCost;
             result.CrewHelped = CrewHelped;
 
             // A special shift's envelope, thanks or whip-round, in the place's small sums - for the share of the night
-            // worked (walking out of an inspection in the first minute passes nothing).
-            result.InspectionPassed = !InspectionFailed;
+            // worked. An inspection passes only worked to the end (TASK-006): walking out of it passes nothing and
+            // earns no thanks, whatever was (not) broken by then.
+            result.InspectionPassed = Special != SpecialShift.Inspection ||
+                                      SpecialShifts.InspectionPassed(_dishesBrokenTotal, PileCollapsed, result.WorkedWholeShift);
             result.BestFlow = flowController != null ? flowController.BestStreak : 0;
             result.TrayScrubbed = TrayScrubbed;
-            result.SpecialBonus = SpecialShifts.Bonus(Special, _dishesBrokenTotal, PileCollapsed, TrayScrubbed) * PlaceMoney.SmallSums(Place) * shareWorked;
+            bool thanksEarned = Special != SpecialShift.Inspection || result.InspectionPassed;
+            result.SpecialBonus = thanksEarned
+                ? SpecialShifts.Bonus(Special, _dishesBrokenTotal, PileCollapsed, TrayScrubbed) * PlaceMoney.SmallSums(Place) * shareWorked
+                : 0f;
             result.Wage += result.SpecialBonus;
 
             shiftCompletedChannel?.Raise(result);

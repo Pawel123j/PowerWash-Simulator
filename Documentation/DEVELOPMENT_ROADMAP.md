@@ -25,6 +25,10 @@ Fazy są bramkami jakości, a nie sztywnym wodospadem. Pomiar urządzenia i prot
 
 Nie ma dat i estymacji czasu: nie znamy liczebności zespołu, dostępności urządzeń/Maca, budżetu art/audio ani założeń dystrybucji. Po zatwierdzeniu zakresu właściciel może planować iteracje z backlogu. Podane trudności nie są ekwiwalentem roboczodni.
 
+## Stan 15.12.2026
+
+FAZA 0: TASK-001 zweryfikowany (16.10.2026); TASK-005 i TASK-006 wdrożone w kodzie z regresjami. FAZA 1: TASK-008 wdrożony, TASK-007 częściowo. Nowa bramka bez licencji Unity: `Tools/LogicTests` i workflow `Logic tests` (235 testów logiki, w tym 3 nieaktualne testy EditMode poprawione). Pełne Unity EditMode/PlayMode, build APK i testy na telefonie nie zostały wykonane w tej rundzie, bo repozytorium nie ma sekretów licencji Unity. Etapy A–F w tabeli powyżej się nie zmieniają. Szczegóły: [ROADMAP_PROGRESS_2026-12.md](ROADMAP_PROGRESS_2026-12.md).
+
 ## FAZA 0 — Krytyczne błędy i stabilizacja
 
 **Cel:** Zapewnić integralność zapisu i prawdziwą bramkę regresji. Nazwa fazy pochodzi z zakresu audytu; nie oznacza znalezienia usterki o priorytecie Critical.

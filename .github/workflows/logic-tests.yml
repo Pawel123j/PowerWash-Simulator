@@ -1,0 +1,38 @@
+# Game logic tests on plain .NET (Tools/LogicTests): the EditMode tests that need no scene or asset database, compiled
+# against a small UnityEngine shim. Needs no Unity licence or secrets, so it runs on every push and pull request -
+# a fast first gate; Unity's own EditMode/PlayMode runs (android.yml) stay the authority.
+name: Logic tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: logic-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  logic:
+    name: Logic tests (.NET, no Unity)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '8.0.x'
+      - name: Run
+        run: dotnet test Tools/LogicTests --logger "trx;LogFileName=logic-tests.trx" --results-directory test-results-logic
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: Logic-test-results
+          path: test-results-logic
+          retention-days: 7

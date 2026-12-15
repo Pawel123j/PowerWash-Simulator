@@ -108,3 +108,8 @@ desktop.ini
 *.p8
 *.ulf
 .env.local
+
+# Tools/LogicTests: plain .NET test project (the *.csproj rule above is for Unity's generated ones)
+!Tools/LogicTests/LogicTests.csproj
+Tools/LogicTests/bin/
+Tools/LogicTests/TestResults/

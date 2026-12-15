@@ -51,6 +51,9 @@ namespace Zmywak.Core.Data
         /// <summary>Times the dishwasher broke down.</summary>
         public int Breakdowns;
 
+        /// <summary>Breakdowns Kuba fixed before the shift ended (a breakdown walked out of is not a repair; TASK-008).</summary>
+        public int Repairs;
+
         /// <summary>Paid for even prep at the board before the shift (0 for a shift at the sink only).</summary>
         public float PrepBonus;
 
@@ -60,8 +63,18 @@ namespace Zmywak.Core.Data
         /// <summary>What the special shift paid on top at the end (part of <see cref="Wage"/>).</summary>
         public float SpecialBonus;
 
-        /// <summary>An inspection shift: whether the kitchen passed (true on any other shift).</summary>
+        /// <summary>An inspection shift: whether the kitchen passed (true on any other shift) - the whole shift worked, with
+        /// nothing broken and the pile standing (<see cref="SpecialShifts.InspectionPassed"/>).</summary>
         public bool InspectionPassed = true;
+
+        /// <summary>Half a second of slack: the timer's last frame may stop a hair short of the plan.</summary>
+        public const float WholeShiftSlackSeconds = 0.5f;
+
+        /// <summary>Worked to the end, not walked out of early (a planless shift counts as not whole).</summary>
+        public bool WorkedWholeShift => PlannedSeconds > 0f && ElapsedSeconds >= PlannedSeconds - WholeShiftSlackSeconds;
+
+        /// <summary>An inspection walked out of before its end: neither passed nor failed, and nothing on the record.</summary>
+        public bool InspectionAbandoned => Special == SpecialShift.Inspection && !WorkedWholeShift;
 
         /// <summary>A lasagne tray shift: whether the tray was scrubbed clean by hand.</summary>
         public bool TrayScrubbed;

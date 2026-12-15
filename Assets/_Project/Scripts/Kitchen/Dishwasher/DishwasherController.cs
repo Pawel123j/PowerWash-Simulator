@@ -48,6 +48,9 @@ namespace Zmywak.Kitchen.Dishwasher
         /// <summary>Times the machine has broken down since the scene began (one shift).</summary>
         public int Breakdowns { get; private set; }
 
+        /// <summary>Breakdowns fixed since the scene began: what the first-repair lesson is done by (TASK-008).</summary>
+        public int Repairs { get; private set; }
+
         /// <summary>Fired with the definitions of every dish washed this cycle (chef orders match against this).</summary>
         public event Action<IReadOnlyList<DishDefinition>> OnCycleCompleted;
 
@@ -123,6 +126,7 @@ namespace Zmywak.Kitchen.Dishwasher
                 }
 
                 ActiveRepair = null;
+                Repairs++;
                 OnRepaired?.Invoke();
             }
 

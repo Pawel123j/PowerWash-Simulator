@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The game's pure logic and its EditMode tests, compiled with plain .NET against a small stand-in for UnityEngine
+    (Shim/). Runs without Unity or a Unity licence: `dotnet test Tools/LogicTests`. See README.md for what it covers
+    and what only Unity can check.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>CS0649;CS0414;CS0169;CS0067;CS0618;CS8632</NoWarn>
+    <Scripts>$(MSBuildThisFileDirectory)../../Assets/_Project/Scripts/</Scripts>
+    <EditModeTests>$(MSBuildThisFileDirectory)../../Assets/Tests/EditMode/</EditModeTests>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Whole assemblies that need nothing of Unity beyond the shim. -->
+    <Compile Include="$(Scripts)Core/Data/**/*.cs" />
+    <Compile Include="$(Scripts)Core/Save/**/*.cs" />
+    <Compile Include="$(Scripts)Core/Settings/**/*.cs" />
+    <Compile Include="$(Scripts)Core/Telemetry/**/*.cs" />
+    <Compile Include="$(Scripts)Core/Services/**/*.cs" />
+    <Compile Include="$(Scripts)Core/Events/**/*.cs" />
+    <Compile Include="$(Scripts)Meta/**/*.cs" />
+    <Compile Include="$(Scripts)Narrative/**/*.cs" />
+    <!-- The kitchen's plain-C# models (the MonoBehaviours around them need a scene: PlayMode). -->
+    <Compile Include="$(Scripts)Kitchen/Dishes/DirtCanvas.cs" />
+    <Compile Include="$(Scripts)Kitchen/Dishes/InspectionLight.cs" />
+    <Compile Include="$(Scripts)Kitchen/Dishes/DirtMaskMath.cs" />
+    <Compile Include="$(Scripts)Kitchen/Dishes/DishInstance.cs" />
+    <Compile Include="$(Scripts)Kitchen/Shifts/ShiftResultCalculator.cs" />
+    <Compile Include="$(Scripts)Kitchen/Shifts/ShiftTimer.cs" />
+    <Compile Include="$(Scripts)Kitchen/Shifts/Fatigue.cs" />
+    <Compile Include="$(Scripts)Kitchen/Dishwasher/DishwasherRepair.cs" />
+    <Compile Include="Shim/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- EditMode tests that need no asset database or scene. Keep in step when adding a pure-logic test. -->
+    <Compile Include="$(EditModeTests)CareerTests.cs" />
+    <Compile Include="$(EditModeTests)DialogueSessionTests.cs" />
+    <Compile Include="$(EditModeTests)DirtCanvasTests.cs" />
+    <Compile Include="$(EditModeTests)DirtMaskPercentTests.cs" />
+    <Compile Include="$(EditModeTests)DishInstanceTests.cs" />
+    <Compile Include="$(EditModeTests)EconomySimulationTests.cs" />
+    <Compile Include="$(EditModeTests)ExchangeRateTableTests.cs" />
+    <Compile Include="$(EditModeTests)FatigueTests.cs" />
+    <Compile Include="$(EditModeTests)GlassInspectionTests.cs" />
+    <Compile Include="$(EditModeTests)LifeLedgerTests.cs" />
+    <Compile Include="$(EditModeTests)MechanicUnlocksTests.cs" />
+    <Compile Include="$(EditModeTests)PlayerStatsControllerTests.cs" />
+    <Compile Include="$(EditModeTests)PolishPluralTests.cs" />
+    <Compile Include="$(EditModeTests)RoadmapPhase0Tests.cs" />
+    <Compile Include="$(EditModeTests)SaveSystemTests.cs" />
+    <Compile Include="$(EditModeTests)ServiceWavesTests.cs" />
+    <Compile Include="$(EditModeTests)ShiftResultCalculatorTests.cs" />
+    <Compile Include="$(EditModeTests)ShiftScheduleTests.cs" />
+    <Compile Include="$(EditModeTests)ShiftScoringTests.cs" />
+    <Compile Include="$(EditModeTests)ShiftTimerTests.cs" />
+    <Compile Include="$(EditModeTests)ShuffleBagTests.cs" />
+    <Compile Include="$(EditModeTests)SlangCollectionControllerTests.cs" />
+    <Compile Include="$(EditModeTests)SpecialShiftTests.cs" />
+    <Compile Include="$(EditModeTests)VocabularyTrackerTests.cs" />
+    <Compile Include="$(EditModeTests)WeeklyBudgetControllerTests.cs" />
+    <!-- Guards the shim's copy of DishMeshFactory.WallBand against the real one. -->
+    <Compile Include="ShimDriftTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

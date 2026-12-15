@@ -147,7 +147,7 @@ namespace Zmywak.Tests
         {
             File.WriteAllText(SaveSystem.FilePath, "{ \"walletEuros\": 20.0, \"dayNumber\": 2, \"hasSeenIntro\": true, \"knownVocabulary\": [\"chef\"] }");
             SaveData loaded = SaveSystem.Load();
-            Assert.AreEqual(2, loaded.version);
+            Assert.AreEqual(SaveMigrations.CurrentVersion, loaded.version);
             CollectionAssert.Contains(loaded.seenStoryBeats, "ch1_arrival", "The intro the player saw was forgotten");
             Assert.IsNotNull(loaded.storyFlags);
             Assert.AreEqual(2, loaded.dayNumber);
@@ -157,7 +157,7 @@ namespace Zmywak.Tests
         public void EverySave_IsStampedWithTheCurrentVersion()
         {
             SaveSystem.Save(new SaveData());
-            StringAssert.Contains($"\"version\": {2}", File.ReadAllText(SaveSystem.FilePath));
+            StringAssert.Contains($"\"version\": {SaveMigrations.CurrentVersion}", File.ReadAllText(SaveSystem.FilePath));
         }
 
         [Test]

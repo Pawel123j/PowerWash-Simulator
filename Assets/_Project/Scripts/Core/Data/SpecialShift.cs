@@ -146,5 +146,13 @@ namespace Zmywak.Core.Data
 
         /// <summary>An inspection is passed with nothing broken and the pile never down.</summary>
         public static bool Passed(int dishesBroken, bool pileCollapsed) => dishesBroken == 0 && !pileCollapsed;
+
+        /// <summary>
+        /// The one rule for a passed inspection, for the pay, the result screen and the career alike (TASK-006): the whole
+        /// shift worked, nothing broken, the pile still standing. Walking out of an inspection - in its first second or
+        /// its last minute - passes nothing; it is an inspection left, not failed.
+        /// </summary>
+        public static bool InspectionPassed(int dishesBroken, bool pileCollapsed, bool workedWholeShift) =>
+            workedWholeShift && Passed(dishesBroken, pileCollapsed);
     }
 }

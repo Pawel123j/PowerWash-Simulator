@@ -267,7 +267,7 @@ namespace Zmywak.Kitchen.Feedback
 
         private void OnScrubbing(DishController dish, Vector3 point, ToolDefinition tool, float intensity)
         {
-            if (dish != null && dish.ToolSuits(tool) && intensity > 0.2f)
+            if (dish != null && dish.LastStrokeToolSuited && intensity > 0.2f)
             {
                 _scrubTick += Time.deltaTime;
                 if (_scrubTick >= ScrubTickSeconds)
