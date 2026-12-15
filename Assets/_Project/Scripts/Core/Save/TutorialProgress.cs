@@ -12,6 +12,23 @@ namespace Zmywak.Core.Save
         /// <summary>The guided first plate (the first shift's opening).</summary>
         public const string FirstDish = "first_dish";
 
+        /// <summary>The guided first plate was walked out of before its end (TASK-007): it comes back on the next shift.</summary>
+        public const string FirstDishInterrupted = "first_dish_interrupted";
+
+        /// <summary>
+        /// Whether a scheduled shift on <paramref name="day"/> opens on the guided first plate: on its own day (the first),
+        /// and on any later day after it was walked out of, until it is done. A save that never started it stays as it was.
+        /// </summary>
+        public static bool FirstDishDue(int day, int firstDishDay, ICollection<string> seenTips)
+        {
+            bool done = seenTips != null && seenTips.Contains(FirstDish);
+            bool interrupted = seenTips != null && seenTips.Contains(FirstDishInterrupted);
+            return !done && (day == firstDishDay || (interrupted && day > firstDishDay));
+        }
+
+        /// <summary><see cref="FirstDishDue"/> for the save on disk.</summary>
+        public static bool FirstDishDueNow(int day, int firstDishDay) => FirstDishDue(day, firstDishDay, SaveSystem.Load()?.seenTips);
+
         public static bool Has(string tip)
         {
             SaveData data = SaveSystem.Load();

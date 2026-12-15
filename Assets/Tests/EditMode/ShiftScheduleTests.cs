@@ -219,14 +219,15 @@ namespace Zmywak.Tests
             Assert.AreEqual(ledger.PlanShift(SpecialShift.None).Seed, reloaded.PlanShift(SpecialShift.None).Seed);
         }
 
-        private static ShiftResult Shift(int breakdowns)
+        private static ShiftResult Shift(int breakdowns, int repairs = -1)
         {
             return new ShiftResult
             {
                 PlannedSeconds = 180f,
                 ElapsedSeconds = 180f,
                 Wage = 40f,
-                Breakdowns = breakdowns
+                Breakdowns = breakdowns,
+                Repairs = repairs < 0 ? breakdowns : repairs // by default every breakdown was fixed
             };
         }
     }

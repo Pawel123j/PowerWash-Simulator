@@ -277,7 +277,8 @@ namespace Zmywak.UI.HUD
                 case SpecialShift.Wedding:
                     return "wesele obsłużone";
                 case SpecialShift.Inspection:
-                    return r.InspectionPassed ? "kontrola zaliczona" : "kontrola niezaliczona";
+                    return r.InspectionAbandoned ? "kontrola przerwana (nie liczy się do awansu)"
+                        : r.InspectionPassed ? "kontrola zaliczona" : "kontrola niezaliczona";
                 case SpecialShift.LasagneTray:
                     return r.TrayScrubbed ? "Taca domyta!" : "Taca czeka";
                 case SpecialShift.StPatricks:
