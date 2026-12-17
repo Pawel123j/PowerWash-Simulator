@@ -1,5 +1,7 @@
 # ZMYWAK: Zielona Wyspa (Kitchen Porter)
 
+**Polski** · [English](README.en.md)
+
 Etap 1 — vertical slice: pełna pętla zmywania (scrape → rinse → scrub → rack → zmywarka), 3 typy brudu, jedna zmiana, placeholder art.
 Etap 2 — presja: fizyczna Góra naczyń (kolizje, zawalenie), zamówienia szefa, tłuczenie, seria Flow, placeholder wypłaty.
 Etap 3 — życie: portfel EUR, staty (Energia/Tęsknota/Integracja), tydzień z czynszem/jedzeniem/telefonem, kurs EUR/PLN, zapis gry, hub domowy między zmianami.
